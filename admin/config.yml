@@ -1,0 +1,73 @@
+# Decap CMS settings for selenadjopes.netlify.app
+# Backend: git-gateway = log in with a Netlify Identity account, edits save
+# to the site's GitHub repo and Netlify redeploys automatically.
+backend:
+  name: git-gateway
+  branch: main
+
+# Where uploaded images go in the site files, and how the site sees them.
+media_folder: "assets"
+public_folder: "/assets"
+
+site_url: https://selenadjopes.netlify.app
+display_url: https://selenadjopes.netlify.app
+logo_url: /assets/selena-hero.jpg
+
+collections:
+  - name: "site"
+    label: "Site Content"
+    description: "Everything on the home page: hero text, books, about, and social links. Edits here update the live site."
+    files:
+      - name: "home"
+        label: "Home Page"
+        file: "content/site.json"
+        fields:
+          - {label: "Hero Eyebrow", name: "hero.eyebrow", widget: "string"}
+          - {label: "Hero Heading Line 1", name: "hero.heading_line_1", widget: "string"}
+          - {label: "Hero Heading Line 2", name: "hero.heading_line_2", widget: "string"}
+          - {label: "Hero Script Line", name: "hero.script", widget: "string"}
+          - {label: "Hero Intro Text", name: "hero.copy", widget: "text"}
+          - {label: "Quote", name: "hero.quote", widget: "string"}
+          - label: "Published Books (top of the bookshelf)"
+            name: "books_published"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Status Line", name: "status", widget: "string", hint: "e.g. PUBLISHED · AMAZON KDP"}
+              - {label: "Cover Image", name: "cover", widget: "image"}
+              - {label: "Cover Description", name: "cover_alt", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Buy Button Text", name: "buy_label", widget: "string"}
+              - {label: "Buy Link", name: "buy_url", widget: "string"}
+          - label: "In Due Time Series Books"
+            name: "books_series"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Status Line", name: "status", widget: "string", hint: "e.g. PUBLISHED · AMAZON KDP, or SOMETHING'S BREWING for a secret book"}
+              - {label: "Cover Image", name: "cover", widget: "image", required: false}
+              - {label: "Cover Description", name: "cover_alt", widget: "string", required: false}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Buy Button Text", name: "buy_label", widget: "string", required: false}
+              - {label: "Buy Link", name: "buy_url", widget: "string", required: false}
+          - label: "Coming Soon Books"
+            name: "coming_soon"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Status Line", name: "status", widget: "string", hint: "e.g. COMING SOON · INDEPENDENT NOVELLA"}
+              - {label: "Cover Image", name: "cover", widget: "image", required: false}
+              - {label: "Cover Description", name: "cover_alt", widget: "string", required: false}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Buy Button Text", name: "buy_label", widget: "string", required: false}
+              - {label: "Buy Link", name: "buy_url", widget: "string", required: false}
+          - {label: "About Heading Line 1", name: "about.heading_line_1", widget: "string"}
+          - {label: "About Heading Line 2", name: "about.heading_line_2", widget: "string"}
+          - label: "About Paragraphs"
+            name: "about.paragraphs"
+            widget: "list"
+            field: {label: "Paragraph", name: "paragraph", widget: "text"}
+          - {label: "About Signature", name: "about.signature", widget: "string"}
+          - {label: "Connect Note", name: "connect.note", widget: "text"}
+          - {label: "Facebook Button Text", name: "connect.facebook_label", widget: "string"}
+          - {label: "Facebook Link", name: "connect.facebook_url", widget: "string"}
